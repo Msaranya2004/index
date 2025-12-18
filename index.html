@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bio Data</title>
+</head>
+<body>
+
+<h2>Bio Data Form</h2>
+
+<form id="bioForm">
+    Name: <input type="text" id="name" required><br><br>
+
+    Age: <input type="number" id="age" min="1" max="100" required><br><br>
+
+    DOB: <input type="date" id="dob" required><br><br>
+
+    Email: <input type="email" id="email" required><br><br>
+
+    Gender:
+    <input type="radio" name="gender" value="Male">Male
+    <input type="radio" name="gender" value="Female">Female
+    <br><br>
+
+    Address:<br>
+    <textarea id="address" required></textarea><br><br>
+
+    Father Name: <input type="text" id="father" required><br><br>
+
+    Mother Name: <input type="text" id="mother" required><br><br>
+
+    Phone:
+    <input type="text" id="phone" pattern="[0-9]{10}" 
+           title="Enter 10 digit phone number" required><br><br>
+
+    Blood Group:
+    <select id="blood" required>
+        <option value="">Select</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+    </select><br><br>
+
+    Siblings: <input type="number" id="siblings" min="0" required><br><br>
+
+    <button type="button" onclick="downloadBio()">Download Bio-Data</button>
+</form>
+
+<script>
+function downloadBio() {
+
+    // Validation check
+    let form = document.getElementById("bioForm");
+    if (!form.checkValidity()) {
+        alert("Please fill all fields correctly");
+        return;
+    }
+
+    // Get values properly
+    let name = document.getElementById("name").value;
+    let age = document.getElementById("age").value;
+    let dob = document.getElementById("dob").value;
+    let email = document.getElementById("email").value;
+    let address = document.getElementById("address").value;
+    let father = document.getElementById("father").value;
+    let mother = document.getElementById("mother").value;
+    let phone = document.getElementById("phone").value;
+    let blood = document.getElementById("blood").value;
+    let siblings = document.getElementById("siblings").value;
+
+    let genderEle = document.querySelector('input[name="gender"]:checked');
+    if (!genderEle) {
+        alert("Please select gender");
+        return;
+    }
+    let gender = genderEle.value;
+
+    let data =
+`BIO DATA
+
+Name: ${name}
+Age: ${age}
+DOB: ${dob}
+Email: ${email}
+Gender: ${gender}
+Address: ${address}
+Father Name: ${father}
+Mother Name: ${mother}
+Phone: ${phone}
+Blood Group: ${blood}
+Siblings: ${siblings}
+`;
+
+    let file = new Blob([data], { type: "text/plain" });
+    let a = document.createElement("a");
+    a.href = URL.createObjectURL(file);
+    a.download = "BioData.txt";
+    a.click();
+}
+</script>
+
+</body>
+</html>
